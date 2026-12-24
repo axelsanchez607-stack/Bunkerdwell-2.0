@@ -1,0 +1,46 @@
+name: bunkerdwell
+description: "Bunkerdwell — marketplace inmobiliario premium. Compra, vende y agenda visitas."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  cached_network_image: ^3.4.1
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.0
+  webview_flutter: ^4.10.0 # Calendly dentro de la app
+  supabase_flutter: ^2.8.0 # Backend: Auth + base de datos + Storage (README §16)
+  intl: ^0.19.0
+  video_player: ^2.9.2
+  chewie: ^1.8.5
+  # Nota: NO usar el paquete `panorama`: depende de motion_sensors (jcenter)
+  # y rompe Gradle moderno. El visor 360° es propio, sin paquetes externos.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+    - assets/logo/
+
+# Ícono de la app: B dorada sobre negro (assets/icon/icon.png, 1024x1024).
+# Se aplica con: dart run flutter_launcher_icons
+# (en Codemagic ya va como paso automático antes de compilar).
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#111111"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  remove_alpha_ios: true

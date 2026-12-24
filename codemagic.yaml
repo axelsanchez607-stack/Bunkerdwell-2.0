@@ -1,0 +1,18 @@
+workflows:
+  android-apk:
+    name: Bunkerdwell Android APK
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Generar carpetas Android/iOS
+        script: flutter create --org com.bunkerdwell --project-name bunkerdwell --platforms=android .
+      - name: Instalar dependencias
+        script: flutter pub get
+      - name: Aplicar ícono B dorado
+        script: dart run flutter_launcher_icons
+      - name: Compilar APK de prueba
+        script: flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/app-debug.apk
