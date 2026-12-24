@@ -39,7 +39,7 @@ flutter:
 # (en Codemagic ya va como paso automático antes de compilar).
 flutter_launcher_icons:
   android: true
-  ios: true
+  ios: false
   image_path: "assets/icon/icon.png"
   adaptive_icon_background: "#111111"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"
